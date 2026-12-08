@@ -1,0 +1,12 @@
+# Main Python dependencies used by the notebook
+torch
+torchvision
+timm
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+Pillow
+tqdm
+kagglehub

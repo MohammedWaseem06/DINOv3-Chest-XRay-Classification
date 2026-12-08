@@ -1,0 +1,44 @@
+DINOv3 CHEST X-RAY CLASSIFICATION — PROJECT SUMMARY
+
+OBJECTIVE
+Four-class chest X-ray image classification:
+COVID-19, Normal, Pneumonia, and Tuberculosis.
+
+PROPOSED FRAMEWORK
+FAM_GALNet_V2 combines:
+- Pretrained DINOv3 ViT-Small Patch16 feature extraction.
+- A lightweight classifier using MLP, LayerNorm, GELU, and Dropout.
+- K-Means prototype learning (3 prototypes per class).
+- EMA teacher-student semi-supervised learning.
+- Confidence-based pseudo-labelling (threshold 0.90).
+- Feature-level consistency learning.
+
+EXPERIMENTAL SETUP
+- Labelled training images: 1,007 (20%)
+- Unlabelled training images: 4,030 (80%)
+- Validation images: 1,025
+- Test images: 1,030
+
+REPORTED TEST RESULTS
+- Accuracy: 94.37%
+- Macro Precision: 93.71%
+- Macro Recall: 93.89%
+- Macro F1-score: 93.70%
+- Weighted F1-score: 94.44%
+- Macro ROC-AUC: 99.16%
+
+REFERENCE COMPARISON
+The notebook records a comparison against the reference paper's
+20% FreeMatch results:
+Accuracy 93.00% vs 94.37%; Precision 93.00% vs 93.71%;
+Recall 93.00% vs 93.89%; F1-score 92.00% vs 93.70%.
+
+CAUTION
+These are notebook-reported values. Differences in dataset splits and
+evaluation protocols prevent treating this comparison as definitive proof
+of superiority. Patient-level separation is documented as verified only
+for Pneumonia. External validation and repeated runs are recommended.
+
+RESEARCH-USE ONLY
+This project is not a medical device and must not be used for diagnosis
+or treatment decisions.
